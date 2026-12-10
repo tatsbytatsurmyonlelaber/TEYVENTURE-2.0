@@ -1,0 +1,322 @@
+/* LOGIN PAGE: background image sa likod, form sa gitna */
+
+.login-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.login-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    filter: blur(3px) saturate(0.85);
+    transform: scale(1.04);
+    z-index: 0;
+}
+
+.login-bg-shadow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(10, 24, 42, 0.35), rgba(10, 24, 42, 0.75) 75%);
+    z-index: 0;
+}
+
+/* Header */
+.login-header {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    box-sizing: border-box;
+}
+
+.login-logo img {
+    height: 56px;
+    display: block;
+}
+
+.back-home {
+    color: #14283E;
+    background: #1FCFB4;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 30px;
+    transition: background 0.2s;
+}
+
+.back-home:hover { background: #19B49C; }
+
+/* Panel sa gitna (curved, frosted para kita ang bg) */
+.login-panel {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 40px);
+    max-width: 460px;
+    margin: auto 0;
+    padding: 44px 44px 36px;
+    background: #F9F8F3;
+    border: 2px solid #C9A85C;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    box-sizing: border-box;
+}
+
+.login-panel h1 {
+    color: #24476B;
+    font-family: 'Lora', serif;
+    font-size: 34px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.login-sub {
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    text-align: center;
+    margin: 0 0 32px;
+}
+
+.login-panel form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs: underline style */
+.field { margin-bottom: 24px; }
+
+.field label {
+    display: block;
+    color: #24476B;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    padding: 10px 2px;
+    border: none;
+    border-bottom: 2px solid #CFCBBE;
+    border-radius: 0;
+    background: transparent;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #24476B;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.field input::placeholder {
+    color: #9C9A92;
+    font-size: 12px;
+}
+
+/* Gold line kapag hover, click (focus), o may laman na */
+.field input:hover,
+.field input:focus,
+.field input:not(:placeholder-shown) {
+    border-bottom-color: #C9A85C;
+}
+
+.password-field { position: relative; }
+.password-field input { padding-right: 56px; }
+
+.toggle-password {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #24476B;
+    cursor: pointer;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+}
+
+.toggle-password:hover { color: #C9A85C; }
+
+.toggle-password .eye-open { display: none; }
+.toggle-password.is-visible .eye-open { display: block; }
+.toggle-password.is-visible .eye-closed { display: none; }
+
+.forgot-password {
+    align-self: flex-end;
+    color: #24476B;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    text-decoration: none;
+    margin: -10px 0 26px;
+}
+
+.forgot-password:hover,
+.signup-text a:hover { text-decoration: underline; }
+
+/* Buttons (curved) */
+.login-submit,
+.google-login {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.login-submit {
+    background: #24476B;
+    color: #FFFFFF;
+    border: none;
+}
+
+.login-submit:hover { background: #193653; }
+
+.google-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #FFFFFF;
+    color: #333333;
+    border: 1.5px solid #D5D2C6;
+}
+
+.google-login:hover { border-color: #C9A85C; }
+
+.login-submit:focus-visible,
+.google-login:focus-visible,
+.back-home:focus-visible,
+.toggle-password:focus-visible {
+    outline: 2px solid #C9A85C;
+    outline-offset: 2px;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 22px 0;
+    color: #888;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #D9D6CB;
+}
+
+.signup-text {
+    margin: 24px 0 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #555;
+    text-align: center;
+}
+
+.signup-text a {
+    color: #24476B;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Error message (signup) */
+.form-error {
+    color: #B3261E;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    margin: -10px 0 18px;
+}
+
+/* Footer */
+.login-copy {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 0;
+    padding: 24px 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .login-header { padding: 18px 20px; }
+    .login-logo img { height: 44px; }
+    .back-home { padding: 7px 14px; font-size: 12px; }
+
+    .login-panel {
+        padding: 34px 24px 28px;
+        margin: 20px 0;
+    }
+
+    .login-panel h1 { font-size: 26px; }
+}
+
+/* Authentication Views */
+.auth-views {
+    position: relative;
+    overflow: hidden;
+    transition: height 0.45s ease;
+}
+
+.auth-view {
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s;
+}
+
+.auth-view:not(.active) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.auth-view.from-right { transform: translateX(60px); }
+.auth-view.from-left  { transform: translateX(-60px); }
+
+.auth-view.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-views,
+    .auth-view,
+    .auth-view:not(.active) { transition: none; }
+}
