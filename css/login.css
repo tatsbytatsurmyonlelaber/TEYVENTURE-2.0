@@ -285,38 +285,173 @@
     .login-panel h1 { font-size: 26px; }
 }
 
-/* Authentication Views */
+/* ---------- AUTH VIEWS (ang animation ay nasa JavaScript) ---------- */
 .auth-views {
     position: relative;
     overflow: hidden;
-    transition: height 0.45s ease;
-}
-
-.auth-view {
-    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s;
 }
 
 .auth-view:not(.active) {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
+    display: none;
 }
 
-.auth-view.from-right { transform: translateX(60px); }
-.auth-view.from-left  { transform: translateX(-60px); }
-
-.auth-view.active {
-    opacity: 1;
-    transform: translateX(0);
+/* ---------- VERIFICATION MODAL ---------- */
+.verify-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 24, 42, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .auth-views,
-    .auth-view,
-    .auth-view:not(.active) { transition: none; }
+.verify-overlay[hidden] { display: none; }
+
+.verify-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 36px 32px 28px;
+    background: #F9F8F3;
+    border: 2px solid #C9A85C;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.verify-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #24476B;
+    color: #C9A85C;
+    border-radius: 50%;
+}
+
+.verify-icon svg { width: 26px; height: 26px; }
+
+.verify-box h2 {
+    color: #24476B;
+    font-family: 'Lora', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.verify-sub {
+    color: #555;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    margin: 0 0 24px;
+    word-break: break-word;
+}
+
+.verify-sub strong { color: #24476B; }
+
+.verify-code {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.verify-code input {
+    width: 58px;
+    height: 64px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #24476B;
+    background: #FFFFFF;
+    border: 2px solid #D5D2C6;
+    border-radius: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.verify-code input:hover,
+.verify-code input:focus,
+.verify-code input.filled {
+    border-color: #C9A85C;
+}
+
+.verify-error { margin: 0 0 12px; }
+
+.verify-resend {
+    color: #666;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+.verify-resend button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #24476B;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verify-resend button:hover:not(:disabled) { text-decoration: underline; }
+.verify-resend button:disabled { color: #999; cursor: default; }
+
+.verify-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid #E2E0D8;
+}
+
+.verify-actions button { flex: 1; }
+
+.verify-cancel {
+    padding: 14px;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #333;
+    border: 1.5px solid #D5D2C6;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.verify-cancel:hover { border-color: #C9A85C; }
+
+.verify-cancel:focus-visible,
+.verify-code input:focus-visible,
+.verify-resend button:focus-visible {
+    outline: 2px solid #C9A85C;
+    outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+    .verify-box { padding: 30px 20px 24px; }
+    .verify-code { gap: 8px; }
+    .verify-code input { width: 50px; height: 58px; font-size: 22px; }
+}
+
+.google-error {
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+/* Autofill ng browser: tanggalin ang light blue na background para tugma sa design */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #F9F8F3 inset;
+    -webkit-text-fill-color: #24476B;
+    caret-color: #24476B;
+    transition: background-color 9999s ease-out 0s;
 }

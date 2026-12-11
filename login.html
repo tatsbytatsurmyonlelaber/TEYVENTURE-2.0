@@ -31,7 +31,7 @@
                     <h1>Sign In</h1>
                     <p class="login-sub">Welcome back, Traveler. Your next adventure awaits.</p>
 
-                    <form id="signin-form">
+                    <form id="signin-form" autocomplete="off">
                         <div class="field">
                             <label for="signin-email">Email Address</label>
                             <input type="email" id="signin-email" placeholder="you@example.com" autocomplete="email" required>
@@ -53,6 +53,7 @@
                     <div class="login-divider"><span>or</span></div>
 
                     <button type="button" class="google-login">Continue with Google</button>
+                    <p class="form-error google-error" id="google-error" hidden></p>
 
                     <p class="signup-text">
                         Don't have an account? <a href="#signup" data-switch="signup">Create Account</a>
@@ -64,7 +65,7 @@
                     <h1>Create Account</h1>
                     <p class="login-sub">Join TeyVenture and start exploring Teyvat.</p>
 
-                    <form id="signup-form">
+                    <form id="signup-form" autocomplete="off">
                         <div class="field">
                             <label for="signup-name">Full Name</label>
                             <input type="text" id="signup-name" placeholder="Enter your full name" autocomplete="name" required>
@@ -107,6 +108,38 @@
         <p class="login-copy">&copy; 2026 TEYVENTURE. All Rights Reserved.</p>
     </main>
 
+    <!-- VERIFICATION MODAL (lalabas pagka-create ng account) -->
+    <div class="verify-overlay" id="verify-modal" hidden>
+        <div class="verify-box" role="dialog" aria-modal="true" aria-labelledby="verify-title">
+            <div class="verify-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </div>
+
+            <h2 id="verify-title">Enter verification code</h2>
+            <p class="verify-sub">We’ve sent a code to <strong id="verify-email"></strong></p>
+
+            <div class="verify-code">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            </div>
+
+            <p class="form-error verify-error" id="verify-error" hidden></p>
+
+            <p class="verify-resend">
+                Didn’t get a code? <button type="button" id="verify-resend">Click to resend.</button>
+            </p>
+
+            <div class="verify-actions">
+                <button type="button" class="verify-cancel" id="verify-cancel">Cancel</button>
+                <button type="button" class="login-submit" id="verify-submit">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Sign-In library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="scripts/login.js"></script>
 
 </body>
